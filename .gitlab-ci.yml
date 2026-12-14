@@ -1,0 +1,21 @@
+image: node:22-alpine
+
+stages: [check, build]
+
+variables:
+  PNPM_HOME: /root/.local/share/pnpm
+
+before_script:
+  - corepack enable
+  - pnpm install --frozen-lockfile
+
+check:
+  stage: check
+  script:
+    - pnpm -r typecheck
+    - pnpm --filter @psn-backlog/api test
+
+build:
+  stage: build
+  script:
+    - pnpm -r build

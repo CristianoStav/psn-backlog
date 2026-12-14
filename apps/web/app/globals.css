@@ -1,0 +1,79 @@
+/* Visual: console de troféus à noite. Fundo tinta, aurora violeta/ciano/rosa, cartões de vidro. */
+:root {
+  color-scheme: dark;
+  --bg: #07080f;
+  --ink: #eef0ff;
+  --mute: #9ba1c0;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass2: rgba(255, 255, 255, 0.08);
+  --stroke: rgba(255, 255, 255, 0.1);
+  --vi: #8b5cf6;
+  --cy: #22d3ee;
+  --pk: #f472b6;
+  --ok: #34d399;
+  --mid: #38bdf8;
+  --never: #a78bfa;
+  --off: #64748b;
+  --danger: #fb7185;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 16px/1.55 Inter, system-ui, sans-serif;
+  overflow-x: clip;
+  min-height: 100svh;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20vmax;
+  z-index: -2;
+  background:
+    radial-gradient(40vmax 30vmax at 15% 10%, rgba(139, 92, 246, 0.5), transparent 60%),
+    radial-gradient(35vmax 28vmax at 85% 5%, rgba(34, 211, 238, 0.32), transparent 60%),
+    radial-gradient(40vmax 30vmax at 70% 85%, rgba(244, 114, 182, 0.28), transparent 60%);
+  filter: blur(10px);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+}
+
+h1, h2, h3 { font-family: Sora, Inter, sans-serif; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; }
+a { color: var(--cy); }
+button { font: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--cy); outline-offset: 2px; }
+
+.band { padding: clamp(28px, 4.5vw, 64px) max(5vw, 16px); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.grad { background: linear-gradient(100deg, #fff 0%, #c4b5fd 40%, #67e8f9 75%, #f9a8d4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { color: var(--mute); max-width: 64ch; margin: 12px 0 0; font-size: 17px; }
+.glass { background: var(--glass); border: 1px solid var(--stroke); border-radius: 20px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--mute); }
+.pill { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1 Inter, sans-serif; padding: 5px 9px; border-radius: 999px; background: var(--glass2); border: 1px solid var(--stroke); color: var(--ink); white-space: nowrap; }
+.pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--vi), var(--cy)); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 14px; border: 0; cursor: pointer; font-weight: 600; color: #0b0b17; background: linear-gradient(90deg, #c4b5fd, #67e8f9); box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.7); }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+.btn.ghost { background: var(--glass2); color: var(--ink); border: 1px solid var(--stroke); box-shadow: none; }
+.input { font: 16px Inter, sans-serif; color: var(--ink); background: rgba(0, 0, 0, 0.3); border: 1px solid var(--stroke); border-radius: 12px; min-height: 48px; padding: 0 14px; width: 100%; }
+.error { color: var(--danger); font-size: 14px; margin: 10px 0 0; }
+
+.cover { width: 52px; height: 52px; border-radius: 14px; flex: none; display: grid; place-items: center; font: 800 18px/1 Sora, sans-serif; color: rgba(255, 255, 255, 0.92); overflow: hidden; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 24px -8px var(--c1); }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

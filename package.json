@@ -1,0 +1,13 @@
+{
+  "name": "psn-backlog",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "db:generate": "pnpm --filter @psn-backlog/api db:generate",
+    "db:migrate": "pnpm --filter @psn-backlog/api db:migrate"
+  }
+}

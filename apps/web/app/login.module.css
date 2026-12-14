@@ -1,0 +1,18 @@
+.page { min-height: 100svh; display: grid; align-items: center; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: center; width: 100%; }
+.title { font-size: clamp(40px, 6vw, 68px); font-weight: 800; }
+.points { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; }
+.points li { display: flex; gap: 12px; align-items: center; color: #d5d8ee; }
+.points li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--vi), var(--cy)); box-shadow: 0 0 12px var(--vi); flex: none; }
+.card { padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 12px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 14px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--stroke); }
+.tabs button { min-height: 42px; border: 0; border-radius: 10px; background: transparent; color: var(--mute); font-weight: 600; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: linear-gradient(90deg, rgba(139, 92, 246, 0.45), rgba(34, 211, 238, 0.3)); color: var(--ink); }
+.help { margin: 4px 0 0; color: #d5d8ee; }
+.steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; color: #cfd3ea; }
+.steps a { overflow-wrap: anywhere; }
+.label { font-size: 13px; color: var(--mute); margin-top: 6px; }
+.note { margin: 0; font-size: 13px; color: var(--mute); }
+.submit { margin-top: 6px; width: 100%; }
+.fine { margin: 0; font-size: 12px; color: var(--mute); text-align: center; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
