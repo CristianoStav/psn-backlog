@@ -47,7 +47,9 @@ export class SyncRunner {
           .update(users)
           .set({ syncStep: SYNC_STEPS[stage], syncProgress: stage, syncTotal: SYNC_STEPS.length, syncStage: stage })
           .where(eq(users.id, user.id));
+        this.log.log(`${user.onlineId}: iniciando etapa "${SYNC_STEPS[stage]}" (${stage + 1}/${SYNC_STEPS.length})`);
         const finished = await this.runStage(stage, user, auth, accountId, deadline);
+        this.log.log(`${user.onlineId}: etapa "${SYNC_STEPS[stage]}" ${finished ? 'concluída' : 'pausada (prazo do passo esgotado)'}`);
         if (!finished) return await this.pause(user.id, stage);
       }
 
@@ -190,9 +192,11 @@ export class SyncRunner {
     const todo = rows.filter(
       (r) => r.hasTrophyList && r.earnedCount > 0 && !r.platinumEarned && r.title.npCommunicationId && !r.title.trophiesFetchedAt,
     );
+    this.log.log(`${user.onlineId}: ${todo.length} jogo(s) sem lista de troféus baixada`);
     for (const [i, r] of todo.entries()) {
       if (Date.now() > deadline) return false;
       await this.db.update(users).set({ syncStep: `Listas de troféus (${i + 1}/${todo.length})` }).where(eq(users.id, user.id));
+      if (i % 10 === 0) this.log.log(`${user.onlineId}: listas de troféus ${i + 1}/${todo.length}`);
       const t = r.title;
       const defs = await this.psn.titleTrophies(auth, t.npCommunicationId!, t.npServiceName ?? 'trophy');
       const override = await this.db.query.storyOverrides.findFirst({ where: eq(storyOverrides.npCommunicationId, t.npCommunicationId!) });
@@ -231,9 +235,11 @@ export class SyncRunner {
         r.title.storyRule !== 'none' &&
         (!r.trophiesCheckedAt || (r.lastTrophyAt && r.lastTrophyAt > r.trophiesCheckedAt)),
     );
+    this.log.log(`${user.onlineId}: ${todo.length} jogo(s) para checar troféu de final`);
     for (const [i, r] of todo.entries()) {
       if (Date.now() > deadline) return false;
       await this.db.update(users).set({ syncStep: `Troféus de final (${i + 1}/${todo.length})` }).where(eq(users.id, user.id));
+      if (i % 10 === 0) this.log.log(`${user.onlineId}: troféus de final ${i + 1}/${todo.length}`);
       const story = await this.catalog.storyTrophies(r.titleId);
       const ids = new Set(story.map((s) => s.trophyId));
       const earned = await this.psn.earnedTrophies(auth, accountId, r.title.npCommunicationId!, r.title.npServiceName ?? 'trophy');
