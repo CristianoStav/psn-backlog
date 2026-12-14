@@ -7,7 +7,7 @@ import { Pool } from 'pg';
 export async function runMigrations(databaseUrl: string) {
   const pool = new Pool({ connectionString: databaseUrl, max: 1 });
   try {
-    await migrate(drizzle(pool), { migrationsFolder: path.resolve(__dirname, '../drizzle') });
+    await migrate(drizzle(pool), { migrationsFolder: path.resolve(__dirname, 'drizzle') });
   } finally {
     await pool.end();
   }
